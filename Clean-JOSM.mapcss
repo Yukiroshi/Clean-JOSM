@@ -919,20 +919,24 @@ area["area:highway"=~/^(tertiary|tertiary_link)$/] {
 way[highway=unclassified] {
     color: prop(unclassified);
 }
-way[highway=~/^(motorway|trunk|primary|secondary|tertiary|unclassified)$/] {
+way[highway=~/^(motorway|trunk|primary|secondary|tertiary|unclassified)$/],
+way[highway=construction][construction=~/^(motorway|trunk|primary|secondary|tertiary|unclassified)$/] {
     width: 5.5;
     casing-color: #70372f;
 }
-way[highway=~/^(motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$/] {
+way[highway=~/^(motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$/],
+way[highway=construction][construction=~/^(motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$/] {
     width: 4;
     casing-color: #70372f;
 }
-way[highway=escape] {
+way[highway=escape][!area?],
+way[highway=construction][construction=escape][!area?] {
     width: 3;
     color: street#c0c0c0;
     dashes: list(3 * prop(zoom,default),3 * prop(zoom,default));
 }
-way[highway=road] {
+way[highway=road][!area?],
+way[highway=construction][construction=road][!area?] {
     width: 3;
     color: highway_road#9E9E9E;
     casing-color: prop(gray1);
@@ -940,7 +944,8 @@ way[highway=road] {
 way[highway=track][area?], relation[type=multipolygon][highway=track] {
     fill-color: track#6e541c;
 }
-way[highway=track] {
+way[highway=track][!area?],
+way[highway=construction][construction=track][!area?] {
     width: 3;
     track: #c5b59f;
     color: prop(track);
@@ -963,13 +968,15 @@ way[highway=track][tracktype=grade5] {
     casing-dashes: list(5 * prop(zoom,default),15 * prop(zoom,default));
 }
 
-way[highway=residential] {
+way[highway=residential][!area?],
+way[highway=construction][construction=residential][!area?] {
     width: 4.5;
     color: prop(residential);
     casing-color: prop(gray);
 }
 
-way[highway=living_street] {
+way[highway=living_street][!area?],
+way[highway=construction][construction=living_street][!area?] {
     width: 4;
     color: prop(living_street);
     casing-color: prop(white2);
@@ -978,7 +985,8 @@ way[highway=living_street] {
 way[highway=service][area?], relation[type=multipolygon][highway=service] {
     fill-color: service#809bc0;
 }
-way[highway=service][!area?] {
+way[highway=service][!area?],
+way[highway=construction][construction=service][!area?] {
     width: 3.5;
     color: prop(white1);
     casing-color: prop(gray);
@@ -994,7 +1002,8 @@ way[highway=service][service=emergency_access] {
     color: emergency_access#DDB2AA;
     casing-color: prop(gray);
 }
-way[highway=bridleway]{
+way[highway=bridleway][!area?],
+way[highway=construction][construction=bridleway][!area?] {
     width: 2;
     color: horse#e06d5f;
     dashes: list(6 * prop(zoom,default), 6 * prop(zoom,default));
@@ -1002,7 +1011,8 @@ way[highway=bridleway]{
     outer-color: prop(white1);
     z-index: 0.009;
 }
-way[highway=cycleway] {
+way[highway=cycleway][!area?],
+way[highway=construction][construction=cycleway][!area?] {
     width: 2;
     color: prop(cycleway);
     dashes: list(6 * prop(zoom,default), 6 * prop(zoom,default));
@@ -1015,7 +1025,8 @@ way[highway=cycleway][cycleway=crossing] {
 area[highway=footway][area?], relation[type=multipolygon][highway=footway] {
     fill-color: foot#adadad;
 }
-way[highway=footway][!area?] {
+way[highway=footway][!area?],
+way[highway=construction][construction=footway][!area?] {
     width: 2;
     color: prop(footway);
     dashes: list(6 * prop(zoom,default), 6 * prop(zoom,default));
@@ -1030,7 +1041,8 @@ way[highway=footway][!area?][footway=parking_aisle] {
 way[highway=footway][!area?][footway=sidewalk] {
     color: sidewalk#d9a1a1;
 }
-way[highway=path] {
+way[highway=path][!area?],
+way[highway=construction][construction=path][!area?] {
     width: 2;
     color: path#998888;
     dashes: list(6 * prop(zoom,default), 6 * prop(zoom,default));
@@ -1046,7 +1058,8 @@ way[highway=cycleway][foot=designated] {
 way[highway=pedestrian][area?], relation[type=multipolygon][highway=pedestrian] {
     fill-color: prop(gray_brown);
 }
-way[highway=pedestrian][!area?] {
+way[highway=pedestrian][!area?],
+way[highway=construction][construction=pedestrian][!area?]  {
     width: 2.5;
     color: prop(white1);
     dashes: list(5 * prop(zoom,default), 5 * prop(zoom,default));
@@ -1054,19 +1067,22 @@ way[highway=pedestrian][!area?] {
     outer-color: prop(gray_brown);
     casing-color: prop(gray1);
 }
-way[highway=steps] {
+way[highway=steps][!area?],
+way[highway=construction][construction=steps][!area?]  {
     width: 2;
     dashes: list(3 * prop(zoom,default), 3 * prop(zoom,default));
     color: prop(green);
     outer-width: 2;
     outer-color: prop(white1);
 }
-way[highway=bus_guideway] {
+way[highway=bus_guideway],
+way[highway=construction][construction=bus_guideway] {
     width: 3;
     color: rail#404040;
     dashes: 9,9;
 }
-way[highway=raceway] {
+way[highway=raceway],
+way[highway=construction][construction=raceway] {
     width: 3;
     color: raceway#ff80ff;
 }
@@ -1075,14 +1091,12 @@ way[highway=raceway][area?], relation[type=multipolygon][highway=raceway] {
 }
 way[highway=construction]
 {
-    width: 6;
     color: construction#FC6C14;
     dashes: list(9 * prop(zoom,default), 9 * prop(zoom,default));
     dashes-background-color: prop(white2);
 }
 way[highway=proposed]
 {
-    width: 6;
     color: prop(white3);
     casing-color: #888888;
     dashes: list(15 * prop(zoom,default), 3 * prop(zoom,default));
