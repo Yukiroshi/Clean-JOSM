@@ -4739,7 +4739,7 @@ node[natural=tree_stump] {
     icon-height: 16;
     icon-offset-y: 10;
     icon-offset-x: 10;
-    z-index: 0.99; 
+    z-index: 0.99;
 }
 
 /****************/
@@ -6274,8 +6274,8 @@ way[incline][incline !~ /^(up|down|-?([0-9]+?(\.[1-9]%)?|100)[%°]?)$/][setting(
 }
 
 /* #14989 */
-*[direction][direction<0][setting("notices")],
-*[direction][direction>=360][setting("notices")],
+*[direction<0][setting("notices")],
+*[direction>=360][setting("notices")],
 *[direction][direction !~ /^([0-9]+(?:\.[0-9]+)?|north|east|south|west|N|E|S|W|NE|SE|SW|NW|NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|forward|backward|both|clockwise|anti-clockwise|anticlockwise|up|down)((-|;)([0-9]+(?:\.[0-9]+)?|N|E|S|W|NE|SE|SW|NW|NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW))*$/][setting("notices")] {
   text: tr("Unusual value for direction");
   set notice;
@@ -6286,9 +6286,20 @@ way[incline][incline !~ /^(up|down|-?([0-9]+?(\.[1-9]%)?|100)[%°]?)$/][setting(
   text: tr("Ele must be a numeric value, in meters and without units");
   set notice;
 }
-*[direction][direction =~ /,/][setting("notices")],
-*[ele][ele =~ /,/][setting("notices")],
-*[height][height =~ /,/][setting("notices")] {
+*[direction =~ /,/][setting("notices")],
+*[circumference =~ /,/][setting("notices")],
+*[height =~ /,/][setting("notices")],
+*[length =~ /,/][setting("notices")],
+*[width =~ /,/][setting("notices")],
+*[depth =~ /,/][setting("notices")],
+*[diameter =~ /,/][setting("notices")],
+*[min_height =~ /,/][setting("notices")],
+*[maxheight =~ /,/][setting("notices")],
+*[maxlength =~ /,/][setting("notices")],
+*[maxwidth =~ /,/][setting("notices")],
+*[maxweight][setting("notices")],
+*[maxspeed =~ /,/][setting("notices")],
+*[ele =~ /,/][setting("notices")] {
   text: tr("Use . instead of , as decimal separator");
   set notice;
 }
