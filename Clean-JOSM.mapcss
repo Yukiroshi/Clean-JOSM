@@ -6271,7 +6271,7 @@ relation:unclosed_multipolygon >:open_end node[setting("warnings")]
 }
 
 *[layer][layer !~ /^0$|^(-|\+)?[1-5]$/][setting("notices")] {
-  throwWarning: tr("layer should be an integer value between -5 and 5");
+  text: tr("layer should be an integer value between -5 and 5");
   set notice;
 }
 
@@ -6341,6 +6341,136 @@ way[incline][incline !~ /^(up|down|-?([0-9]+?(\.[1-9]%)?|100)[%°]?)$/][setting(
 node[natural=tree][circumference][siunit_length(tag(circumference)) > 45][setting("notices")] {
   text: tr("Unusually large value of {0}, possibly centimeter units are meant?", "circumference");
   set notice;
+}
+
+*[name =~ /^[^\p{Ll}]*\s[^\p{Ll}]*$/][name =~ /\p{Lu}{4}/][name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS name");
+    set notice;
+}
+
+*[name =~ /^[^\p{Ll}]*\s[^\p{Ll}]*$/][name =~ /\p{Lu}{4}/][name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS name (roman numeral)");
+    set notice;
+}
+
+*[alt_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][alt_name =~ /\p{Lu}{4}/][alt_name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS alt_name");
+    set notice;
+}
+
+*[alt_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][alt_name =~ /\p{Lu}{4}/][alt_name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS alt_name (roman numeral)");
+    set notice;
+}
+
+*[old_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][old_name =~ /\p{Lu}{4}/][old_name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS old_name");
+    set notice;
+}
+
+*[old_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][old_name =~ /\p{Lu}{4}/][old_name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS old_name (roman numeral)");
+    set notice;
+}
+
+*[official_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][official_name =~ /\p{Lu}{4}/][official_name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS official_name");
+    set notice;
+}
+
+*[official_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][official_name =~ /\p{Lu}{4}/][official_name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS official_name (roman numeral)");
+    set notice;
+}
+
+*[short_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][short_name =~ /\p{Lu}{4}/][short_name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS short_name");
+    set notice;
+}
+
+*[short_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][short_name =~ /\p{Lu}{4}/][short_name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS short_name (roman numeral)");
+    set notice;
+}
+
+*[loc_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][loc_name =~ /\p{Lu}{4}/][loc_name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS loc_name");
+    set notice;
+}
+
+*[loc_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][loc_name =~ /\p{Lu}{4}/][loc_name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS loc_name (roman numeral)");
+    set notice;
+}
+
+*[int_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][int_name =~ /\p{Lu}{4}/][int_name !~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS int_name");
+    set notice;
+}
+
+*[int_name =~ /^[^\p{Ll};]*\s[^\p{Ll};]*$/][int_name =~ /\p{Lu}{4}/][int_name =~ /^(.*\s)?(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)((\p{P}|\s).*)?$/] {
+    text: tr("ALL CAPS int_name (roman numeral)");
+    set notice;
+}
+
+/* Placeholder values -> remove name */
+*[name =~ /^\s*(unknown|Unknown|UNKNOWN|unnamed|Unnamed|UNNAMED|noname|Noname|NONAME|none|None|NONE|null|Null|NULL|todo|Todo|TODO|fixme|Fixme|FIXME|tbd|Tbd|TBD|test|Test|TEST|(no|No|NO)\s(name|Name|NAME)|(n|N)\p{Po}(a|A))\s*$/] {
+    text: tr("Placeholder name");
+    set notice;
+}
+
+/* Name made only of punctuation or symbols -> remove name */
+*[name =~ /^\s*(\p{P}|\p{S})+\s*$/] {
+    text: tr("Name is only punctuation");
+    set notice;
+}
+
+/* Three or more punctuation/symbol characters in a row */
+*[name =~ /(\p{P}|\p{S}){3,}/] {
+    text: tr("Repeated punctuation");
+    set notice;
+}
+
+/* Stray punctuation at start/end */
+*[name =~ /^(,|;|:|_|\p{Sm}|\p{Pd})|(,|;|:|_|\p{Sm}|\p{Pd})$/] {
+    text: tr("Stray punctuation");
+    set notice;
+}
+
+/* Underscore -> space */
+*[name =~ /_/] {
+    text: tr("Underscore in name");
+    set notice;
+}
+
+/* Runs of spaces -> single space */
+*[name =~ /\s{2,}/] {
+    text: tr("Repeated spaces");
+    set notice;
+}
+
+/* Control and invisible format characters */
+*[name =~ /\p{Cc}|\p{Cf}|\p{Zl}|\p{Zp}/] {
+    text: tr("Invisible characters");
+    set notice;
+}
+
+/* Inverted / alternating case: wARSZAWA, sTrEeT */
+*[name =~ /^\p{Ll}\p{Lu}{2,}|[^\p{L}\p{N}]\p{Ll}\p{Lu}{2,}|\p{Ll}\p{Lu}\p{Ll}\p{Lu}/] {
+    text: tr("Odd letter case");
+    set notice;
+}
+
+/* URL / e-mail / phone number in name */
+*[name =~ /:\p{Po}\p{Po}|(www|WWW|Www)\p{Po}|(\p{L}|\p{N})@(\p{L}|\p{N})+.\p{L}{2,}|\p{N}(\p{N}|\s|\p{Ps}|\p{Pe}|\p{Pd}|\p{Po}){9,}\p{N}/] {
+    text: tr("Contact data in name");
+    set notice;
+}
+
+/* Emoji / symbols / unassigned characters */
+*[name =~ /\p{So}|\p{Cs}|\p{Co}|\p{Cn}/] {
+    text: tr("Symbols in name");
+    set notice;
 }
 
 /* {0} on a node, should be a way */
