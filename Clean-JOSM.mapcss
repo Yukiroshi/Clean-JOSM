@@ -1033,9 +1033,12 @@ way[highway=construction][construction=footway][!area?] {
     outer-width: 2;
     outer-color: prop(white1);
 }
-way[highway=footway][!area?][footway=crossing], 
+way[highway=footway][!area?][footway=crossing] {
+    color: prop(gray1);
+    outer-color: prop(tan);
+}
 way[highway=footway][!area?][footway=parking_aisle] {
-    color: prop(footway);
+    color: prop(gray2);
     outer-color: prop(tan);
 }
 way[highway=footway][!area?][footway=sidewalk] {
