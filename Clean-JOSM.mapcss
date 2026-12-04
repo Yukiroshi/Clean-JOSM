@@ -5334,14 +5334,10 @@ area[building:part][!building:part?!] {
 *[building=~/barn|farm_auxiliary/][!is_prop_set(icon-image)] {
     icon-image: "https://raw.githubusercontent.com/Yukiroshi/MakiMaki/refs/heads/main/icons/barn.svg";
 }
+*[building=garage][!is_prop_set(icon-image)],
+*[building=garages][!is_prop_set(icon-image)],
 *[building=carport][!is_prop_set(icon-image)] {
     icon-image: "https://raw.githubusercontent.com/Yukiroshi/MakiMaki/refs/heads/main/icons/carport.svg";
-}
-*[building=garage][!is_prop_set(icon-image)] {
-    icon-image: "presets/landuse/garages.svg"; /*TO DO*/
-}
-*[building=garages][!is_prop_set(icon-image)] {
-    icon-image: "presets/landuse/garages.svg"; /*TO DO*/
 }
 *[building=transformer_tower][!is_prop_set(icon-image)] {
     icon-image: "presets/power/transformer_tower.svg"; /*TO DO*/
