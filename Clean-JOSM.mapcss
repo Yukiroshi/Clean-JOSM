@@ -5101,31 +5101,31 @@ node[mountain_pass?] {
 /*****************/
 
 way[boundary=administrative],
-relation[type=boundary][boundary=administrative] > way,
+relation[boundary=administrative] > way,
 way[boundary=postal_code],
 way[boundary=political],
 way[boundary=maritime] {
     casing-color: #82B5FE;
 }
 way[boundary=religious_administration],
-relation[type=boundary][boundary=religious_administration] > way[!building] {
+relation[boundary=religious_administration] > way[!building] {
     width: 1.25;
     casing-color: #dba723;
 }
 way[boundary=protected_area],
-relation[type=boundary][boundary=protected_area] > way,
+relation[boundary=protected_area] > way,
 way[boundary=national_park],
-relation[type=boundary][boundary=national_park] > way {
+relation[boundary=national_park] > way {
     casing-color: #83d75c;
 }
 way[boundary=forest_compartment],
-relation[type=boundary][boundary=forest_compartment] > way {
+relation[boundary=forest_compartment] > way {
     width: 1.25;
     casing-color: #0c9415;
 }
 
 way[boundary],
-relation[type=boundary][boundary] > way {
+relation[boundary] > way {
     z-index: 2;
     modifier: false;
     width: 1.5;
