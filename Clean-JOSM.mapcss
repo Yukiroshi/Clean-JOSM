@@ -4324,7 +4324,7 @@ node[sport=croquet] {
     icon-image: "presets/sport/croquet.svg";
 }
 area[sport=~/cycling|dog_racing|equestrian|golf|gymnastics|field_hockey|ice_hockey|horse_racing/],
-area[sport=~/karting|motocross|motor/][highway!=raceway],
+area[sport=~/karting|motocross|motor/][!highway],
 area[sport=~/karting|motocross|motor/][highway=raceway][area?] {
     fill-color: sport#bde3cb;
 }
