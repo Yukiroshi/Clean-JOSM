@@ -6310,7 +6310,7 @@ way[incline][incline !~ /^(up|down|-?([0-9]+?(\.[1-9]%)?|100)[%°]?)$/][setting(
 *[maxheight =~ /,/][setting("notices")],
 *[maxlength =~ /,/][setting("notices")],
 *[maxwidth =~ /,/][setting("notices")],
-*[maxweight][setting("notices")],
+*[maxweight =~ /,/][setting("notices")],
 *[maxspeed =~ /,/][setting("notices")],
 *[ele =~ /,/][setting("notices")] {
   text: tr("Use . instead of , as decimal separator");
