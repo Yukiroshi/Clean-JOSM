@@ -6257,7 +6257,7 @@ relation:unclosed_multipolygon >:open_end node[setting("warnings")]
     set warning;
 }
 
-/* measurement values and units warnings (tickets #8687, #15719) */
+/* measurement values and units warnings */
 
 *[/^[0-9]+$/][setting("notices")] {
   text: tr("numerical key");
@@ -6294,33 +6294,38 @@ way[incline][incline !~ /^(up|down|-?([0-9]+?(\.[1-9]%)?|100)[%°]?)$/][setting(
   set notice;
 }
 
-/* #14786 (should be safe to just remove the meters unit from the value) */
-*[ele =~ /^-?[0-9]+(\.[0-9]+)? ?m$/][setting("notices")] {
-  text: tr("Ele must be a numeric value, in meters and without units");
-  set notice;
-}
-*[direction =~ /,/][setting("notices")],
-*[circumference =~ /,/][setting("notices")],
-*[height =~ /,/][setting("notices")],
-*[length =~ /,/][setting("notices")],
-*[width =~ /,/][setting("notices")],
-*[depth =~ /,/][setting("notices")],
-*[diameter =~ /,/][setting("notices")],
-*[min_height =~ /,/][setting("notices")],
-*[maxheight =~ /,/][setting("notices")],
-*[maxlength =~ /,/][setting("notices")],
-*[maxwidth =~ /,/][setting("notices")],
-*[maxweight =~ /,/][setting("notices")],
-*[maxspeed =~ /,/][setting("notices")],
-*[ele =~ /,/][setting("notices")] {
-  text: tr("Use . instead of , as decimal separator");
+/* Decimal comma */
+*[/^(direction|circumference|diameter|diameter_crown|height|min_height|length|width|depth|ele|maxheight|maxlength|maxwidth|maxweight|maxspeed)$/ =~ /,/][setting("notices")] {
+  text: tr("Use . as decimal separator");
   set notice;
 }
 
-*[direction][direction =~ /-?\d+(\.\d{3,})*.*\.\d{3,}/][setting("notices")],
-*[ele][ele =~ /-?\d+(\.\d{3,})*.*\.\d{3,}/][setting("notices")]
- {
+/* Too many decimal places */
+*[/^(direction|circumference|diameter|diameter_crown|height|min_height|length|width|depth|ele|maxheight|maxlength|maxwidth|maxweight|maxspeed)$/ =~ /\.[0-9]{3,}/][setting("notices")] {
   text: tr("Unnecessary amount of decimal places");
+  set notice;
+}
+
+/* Redundant default unit */
+*[/^(height|min_height|width|length|depth|circumference|diameter_crown|ele|maxheight|maxlength|maxwidth)$/ =~ /[0-9]\s*m(et(er|re)s?)?\s*$/][setting("notices")],
+*[diameter =~ /[0-9]\s*mm|millimet(er|re)s?\s*$/][setting("notices")],
+*[maxweight =~ /[0-9]\s*t(onn?es?)?\s*$/][setting("notices")],
+*[maxspeed =~ /[0-9]\s*(km\/h|kmh|kph)\s*$/][setting("notices")],
+*[direction =~ /[0-9]\s*(°|deg(rees?)?)\s*$/][setting("notices")] {
+  text: tr("Unnecessary default unit");
+  set notice;
+}
+
+/* Wrong metric unit, metres expected */
+*[/^(height|min_height|width|length|depth|circumference|diameter_crown|ele|maxheight|maxlength|maxwidth)$/ =~ /[0-9]\s*(mm|cm|dm|km)\s*$/][setting("notices")],
+/* Imperial, metres expected (not for max* tags, where imperial is legal) */
+*[/^(height|min_height|width|length|depth|circumference|diameter_crown|ele)$/ =~ /[0-9]\s*(ft|feet|foot|in(ch(es)?)?|yd|mi|['"′″])\s*$/][setting("notices")] {
+  text: tr("Meters preferred");
+  set notice;
+}
+/* Wrong unit, tonnes expected */
+*[maxweight =~ /[0-9]\s*(kg|g)\s*$/][setting("notices")] {
+  text: tr("Tonnes preferred");
   set notice;
 }
 
