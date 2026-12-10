@@ -6428,11 +6428,6 @@ node[natural=tree][circumference][siunit_length(tag(circumference)) > 45][settin
     text: tr("Name is only punctuation");
     set notice;
 }
-*[name =~ /(\p{P}|\p{S}){4,}/] {
-    text: tr("Repeated punctuation");
-    set notice;
-}
-
 /* Stray punctuation at start/end */
 *[name =~ /^(,|;|:|_|\p{Sm}|\p{Pd})|(,|;|:|_|\p{Sm}|\p{Pd})$/] {
     text: tr("Stray punctuation");
