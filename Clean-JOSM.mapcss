@@ -6428,9 +6428,7 @@ node[natural=tree][circumference][siunit_length(tag(circumference)) > 45][settin
     text: tr("Name is only punctuation");
     set notice;
 }
-
-/* Three or more punctuation/symbol characters in a row */
-*[name =~ /(\p{P}|\p{S}){3,}/] {
+*[name =~ /(\p{P}|\p{S}){4,}/] {
     text: tr("Repeated punctuation");
     set notice;
 }
