@@ -257,21 +257,10 @@ way[highway][oneway != -1] > node[traffic_signals:direction=backward],
 way[oneway != -1] > node[direction=backward] {
     icon-rotation: parent_way_angle() - 180deg;
 }
-way[highway][highway!~/footway|pedestrian|cycleway|path/] > node[highway=crossing] {
+way[highway][highway!~/footway|pedestrian|cycleway|path/] > node[highway=crossing]::* {
     icon-rotation: parent_way_angle() + 90deg;
 }
-way[highway][highway!~/footway|pedestrian|cycleway|path/] > node[crossing:island=yes]::traffic_island {
-    icon-rotation: parent_way_angle() + 90deg;
-}
-way[highway][highway!~/footway|pedestrian|cycleway|path/] > node[crossing=traffic_signals]::traffic_signals,
-way[highway][highway!~/footway|pedestrian|cycleway|path/] > node[crossing:signals=yes]::traffic_signals {
-    icon-rotation: parent_way_angle() + 90deg;
-}
-way[highway][highway=~/footway|pedestrian|cycleway|path/] > node[crossing:island=yes]::traffic_island {
-    icon-rotation: parent_way_angle();
-}
-way[highway][highway=~/footway|pedestrian|cycleway|path/] > node[crossing=traffic_signals]::traffic_signals,
-way[highway][highway=~/footway|pedestrian|cycleway|path/] > node[crossing:signals=yes]::traffic_signals {
+way[highway][highway=~/footway|pedestrian|cycleway|path/] > node[highway=crossing]::* {
     icon-rotation: parent_way_angle();
 }
 way[highway][highway!~/footway|pedestrian|path/] > node[traffic_calming],
@@ -1195,12 +1184,12 @@ node[highway=crossing]["crossing:markings"=pictograms] {
 node|z18-[highway=crossing][crossing:island=yes]::traffic_island,
 node|z18-[highway=crossing][crossing=island]::traffic_island {
     icon-image: "https://raw.githubusercontent.com/Yukiroshi/MakiMaki/refs/heads/main/icons/crossing-island.svg";
-    icon-height: 25;
+    icon-height: 30;
 }
 node|z18-[highway=crossing][crossing=traffic_signals]::traffic_signals,
 node|z18-[highway=crossing][crossing:signals=yes]::traffic_signals {
     icon-image: "https://raw.githubusercontent.com/Yukiroshi/MakiMaki/refs/heads/main/icons/crossing-traffic-lights.svg";
-    icon-height: 25;
+    icon-height: 30;
 }
 node[highway=street_lamp] {
     icon-image: "https://raw.githubusercontent.com/Yukiroshi/MakiMaki/refs/heads/main/icons/street-lamp.svg";
