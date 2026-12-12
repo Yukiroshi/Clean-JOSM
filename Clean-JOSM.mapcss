@@ -5812,7 +5812,6 @@ way[barrier]::outer_line {
     opacity: is_prop_set(outer-color, default) ? 1 : 0;
     set other;
 }
-
 way[highway]!.area::casing_line,
 way[railway]!.area::casing_line,
 way[waterway]!.area::casing_line,
@@ -5827,6 +5826,7 @@ way[barrier]::casing_line {
     opacity: 1;
     set other;
 }
+*[building]::casing_line { width: 0;}
 way[highway][access][access!=yes]!.area::access {
     width: prop(width, outer_line);
     color: prop(gray1);
@@ -5925,7 +5925,6 @@ way[location=underground]::tunnel {
     z-index: prop(z-index, default) + 0.01;
     major-z-index: 3;
 }
-
 
 
 /****************************************/
